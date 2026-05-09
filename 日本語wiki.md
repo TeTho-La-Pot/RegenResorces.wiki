@@ -111,7 +111,7 @@ trueにするとスニークを途中で解除した場合、一括破壊の挙�
     {
       "tick": 6000,
       "targets": ["minecraft:diamond_ore"],
-      "dimension": ["minecraft:overworld"]
+      "dimensions": ["minecraft:overworld"]
     }
   ]
 }
@@ -156,10 +156,10 @@ jsonを編集する際は`tick`と`delay_tick`の使用方法に注意してく�
   "entries": [
     {
       "tick": 400,
-      "blocks": ["minecraft:sandstone"]
+      "targets": ["minecraft:sandstone"]
     },
     {
-      "blocks": ["minecraft:red_sandstone"]
+      "targets": ["minecraft:red_sandstone"]
     }
   ]
 }
@@ -199,6 +199,79 @@ jsonを編集する際は`tick`と`delay_tick`の使用方法に注意してく�
 
 ### template 一覧
 
-|  |  |  |
-|  |  |  |
+| **template値** | **見た目** | **スロット名(`texture`のキー)** |
+| :---: | :---: | :---: |
+| cube_all | 全６面同じ | `all` |
+| cube_column | 上下１種、側面１種<br>（縦置き原木型） | `end` , `side` |
+| cube_bottom_top | 上、側面、下の３面別<br>（古代の残骸型） | `top` , `side` , `bottom` |
+| cube | ６面個別指定 | `up` , `down` , `north` , `south` , `east` , `west` |
 
+※ 原則、各テンプレートのスロットは全て埋めてください。
+
+<br>
+<br>
+
+***
+
+<br>
+
+### custom_presetの実用例
+
+**例１ : 鉄ブロック見た目で土が再生**
+```
+{
+  "preset": "custom_preset",
+  "entries": [
+    {
+      "tick": 60,
+      "natural_regen": false,
+      "targets": ["minecraft:dirt"],
+      "template": "cube_all",
+      "textures": { "all": "minecraft:block/iron_block" },
+      "mining_sample": "minecraft:iron_block"
+    }
+  ]
+}
+```
+
+**例２ : 原木型（縦置き）で丸石が再生**
+```
+{
+  "preset": "custom_preset",
+  "entries": [
+    {
+      "tick": 200,
+      "targets": ["minecraft:cobblestone"],
+      "template": "cube_column",
+      "textures": {
+        "end": "minecraft:block/oak_log_top",
+        "side": "minecraft:block/oak_log"
+      },
+      "mining_sample": "minecraft:oak_log"
+    }
+  ]
+}
+```
+
+**例３ : ６面個別指定**
+```
+{
+  "preset": "custom_preset",
+  "entries": [
+    {
+      "tick": 100,
+      "targets": ["minecraft:gravel"],
+      "template": "cube",
+      "textures": {
+        "up":    "minecraft:block/jukebox_top",
+        "down":  "minecraft:block/note_block",
+        "north": "minecraft:block/jukebox_side",
+        "south": "minecraft:block/jukebox_side",
+        "east":  "minecraft:block/jukebox_side",
+        "west":  "minecraft:block/jukebox_side"
+      },
+      "mining_sample": "minecraft:gravel"
+    }
+  ]
+}
+```
