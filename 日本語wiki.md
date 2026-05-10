@@ -11,7 +11,8 @@ jsonファイルで登録されたブロックが指定された設定で再生�
 
 例として、石系の鉱石ブロックの挙動を紹介します。<br>
 
-<img width="320" height="240" alt="再生挙動" src="https://github.com/user-attachments/assets/4de4c3e6-3d4a-4f6a-b1e8-dc9a75c7892a" />
+<img width="512" height="360" alt="再生挙動" src="https://github.com/user-attachments/assets/fc33dc5d-1ba1-4c03-a5c4-56b6ea7d4ac7" />
+
 
 <br>
 <br>
@@ -233,6 +234,7 @@ jsonを編集する際は`tick`と`delay_tick`の使用方法に注意してく�
   ]
 }
 ```
+<br>
 
 **例２ : 原木型（縦置き）で丸石が再生**
 ```
@@ -252,6 +254,7 @@ jsonを編集する際は`tick`と`delay_tick`の使用方法に注意してく�
   ]
 }
 ```
+<br>
 
 **例３ : ６面個別指定**
 ```
@@ -275,3 +278,126 @@ jsonを編集する際は`tick`と`delay_tick`の使用方法に注意してく�
   ]
 }
 ```
+
+<br>
+<br>
+
+***
+
+<br>
+
+### ディメンション制御
+
+| **dimensions** | **dimension_exclusion** | **結果** |
+| :---: | :---: | :---: |
+| 未指定 | - | 全ディメンションで再生 |
+| 配列 | false | 配列内のディメンションで再生 |
+| 配列 | true | 配列内のディメンション以外で再生 |
+| 空配列 | - | 制限なし |
+<br>
+**例**
+```
+"dimensions": ["minecraft:the_nether", "minecraft:the_end"],
+"dimension_exclusion": true
+```
+→ ネザーとエンドを除外
+
+<br>
+<br>
+
+## その他
+### 再生対象判定の仕組み
+
+| **対象** | **デフォルト挙動** | **natural_regen: false** |
+| :---: | :---: | :---: |
+| 自然生成チャンクのブロック | 再生する（config依存） | 再生しない |
+| クリエイティブでプレイヤーが設置 | 常に再生 | 常に再生 |
+| 一度再生したブロック | 常に再生 | 常に再生 |
+| ピストンやCreateで移動させたブロック | 再生しない | 再生しない |
+| クリエイティブ以外で成長させた木<br>（自然成長やサバイバルでの骨粉使用） | 再生しない | 再生しない |
+| クリエイティブで成長させた木 | 常に再生 | 常に再生 |
+| バージョン変更後の再生可能なブロック | 破壊前なら再生する<br>再生中なら失敗 | 破壊前なら再生する<br>再生中なら失敗 |
+
+<br>
+
+基本的に、クリエイティブ、コマンドで設置したもの以外は再生対象になりません。<br>
+configやjsonで自然生成での再生を許可すれば、自然生成したものや育てたものが再生対象になります。<br>
+また、ピストンやCreateの絡繰り等で "**動かした場合も再生が無効**" になります。
+
+<br>
+<br>
+
+***
+
+<br>
+
+### 再生中のブロックの破壊について
+
+クリエイティブでは再生の可否、再生中にかかわらず撤去することが可能です。<br>
+サバイバルでの再生可能ブロックの撤去には専用のツールを使います。<br>
+オフハンドに持つことで機能し、スニーク + 右クリックでモードを切り替えられます。<br>
+
+<img width="512" height="360" alt="2026-05-09_09 07 26" src="https://github.com/user-attachments/assets/2e10614e-194f-4c7d-812f-daf9e76b8af8" />
+
+<br>
+
+<img width="512" height="360" alt="撤去ツール" src="https://github.com/user-attachments/assets/08c5add4-818c-4dbb-98ef-cfa5649abc3a" />
+
+<br>
+<br>
+
+***
+
+<br>
+
+### エンチャント
+
+バニラに存在するエンチャントでの挙動は確認済みです。<br>
+シルクタッチや幸運も問題なく機能します。<br>
+
+<img width="512" height="360" alt="シルクタッチ" src="https://github.com/user-attachments/assets/13fce3ed-4b42-425d-aab4-e5b15cbe6609" />   <img width="512" height="360" alt="幸運" src="https://github.com/user-attachments/assets/f00a69e3-0f0a-4b1d-9c6d-00ee2851c77c" />
+
+<br>
+<br>
+
+***
+
+<br>
+
+### 古代の残骸の変更
+
+古代の残骸のプリセットの見た目の都合で、ブロックのまま落ちるのが気になるので古代の欠片を追加して、<br>デフォルトでは獲得量が同数になるようにドロップを置き換えました。<br>
+この変更に際して、幸運やシルクタッチが反映されるように変更しました。<br>
+
+もし、この調整が気に入らなければ、configでオフにすることもできます。<br>
+
+<img width="512" height="360" alt="2026-05-09_11 48 59" src="https://github.com/user-attachments/assets/4de06146-16c8-4745-bfd2-5415f79b6e4b" />
+
+
+<br>
+<br>
+
+***
+
+<br>
+
+### 一括破壊について
+
+FTBUlutimineやOreHarvester、VeinMiningに対応しています。<br>
+
+※OreHarvesterに関しては、バグで意図しないタイミングでの一括破壊が行われるため、<br>
+　一部挙動を上書きしています。（configで切り替え可）　2026/5/10 現在
+<br>
+
+<img width="512" height="360" alt="一括破壊" src="https://github.com/user-attachments/assets/b98b37dc-e766-4eb9-a8ea-da34c7dad9a9" />
+
+<br>
+<br>
+
+***
+
+<br>
+
+### その他連携MOD
+
+現状で、マルチブロックや特殊な処理を行っているブロック以外は、全て再生対象に指定可能です。<br>
