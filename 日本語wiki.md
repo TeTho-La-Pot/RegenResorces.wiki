@@ -94,8 +94,8 @@ trueにするとスニークを途中で解除した場合、一括破壊の挙�
 | dimensions | string[] | × | 制限なし | ディメンションID |
 | dimension_exclusion | bool | × | false | `dimensions`を除外リストとして扱う |
 | natural_regen | bool | × | mod config | 自然生成を再生対象にするか<br>configより優先度が高いため、個別で設定可能 |
-| template | string | `preset:"custom_preset"`の時のみ必須 | - | template名<br>下記[「template 一覧」](#template 一覧)参照 |
-| textures | object | `preset:"custom_preset"`の時のみ必須 | - | スロット名: スプライトID<br>下記「custom_presetについて」参照 |
+| template | string | `preset:"custom_preset"`の時のみ必須 | - | template名<br>下記[「template 一覧」](#template-一覧)参照 |
+| textures | object | `preset:"custom_preset"`の時のみ必須 | - | スロット名: スプライトID<br>下記[「custom_presetの実用例」](custom_presetの実用例)参照 |
 | mining_sample | string | × | minecraft:stone | 採掘判定ブロック<br>再生中の資源が指定したブロックの<br>適正ツール、採掘速度を参照します。 |
 
 <br>
