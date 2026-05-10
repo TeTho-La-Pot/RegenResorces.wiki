@@ -86,7 +86,7 @@ trueにするとスニークを途中で解除した場合、一括破壊の挙�
 設定用に用意されているフィールド一覧
 | **キー** | **型** | **必須** | **デフォルト** | **説明** |
 | :---: | :---: | :---: | :---: | :---: |
-| preset | string | ○ | - | visual名<br>下記 [「visual 一覧」](#visual-一覧) 参照 |
+| preset | string | ○ | - | visual名<br> [「visual 一覧」](#visual-一覧)  |
 | entries | array | ○ | - | エントリ配列。空でも可。<br>※グループ形式用 |
 | delay_tick | long | `tick`と どちらかが必須 | - | tickと性能は同じ。<br>※グループ形式用<br>使用方法 要確認 |
 | tick | long | `delay_tick`と どちらかが必須 | - | 再生までの遅延<br> 20tick = 1s |
@@ -94,8 +94,8 @@ trueにするとスニークを途中で解除した場合、一括破壊の挙�
 | dimensions | string[] | × | 制限なし | ディメンションID |
 | dimension_exclusion | bool | × | false | `dimensions`を除外リストとして扱う |
 | natural_regen | bool | × | mod config | 自然生成を再生対象にするか<br>configより優先度が高いため、個別で設定可能 |
-| template | string | `preset:"custom_preset"`の時のみ必須 | - | template名<br>下記[「template 一覧」](#template-一覧)参照 |
-| textures | object | `preset:"custom_preset"`の時のみ必須 | - | スロット名: スプライトID<br>下記[「custom_presetの実用例」](#custom_presetの実用例)参照 |
+| template | string | `preset:"custom_preset"`の時のみ必須 | - | template名<br>[「template 一覧」](#template-一覧) |
+| textures | object | `preset:"custom_preset"`の時のみ必須 | - | スロット名: スプライトID<br>[「custom_presetの実用例」](#custom_presetの実用例) |
 | mining_sample | string | × | minecraft:stone | 採掘判定ブロック<br>再生中の資源が指定したブロックの<br>適正ツール、採掘速度を参照します。 |
 
 <br>
