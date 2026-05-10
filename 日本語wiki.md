@@ -404,11 +404,3 @@ FTBUlutimineやOreHarvester、VeinMiningに対応しています。<br>
 
 <br>
 <br>
-
-***
-
-<br>
-# 今後について
-
-今後の実装については未定ですが、要望があればプリセットの追加等を行います。<br>
-現在検討中の物は
